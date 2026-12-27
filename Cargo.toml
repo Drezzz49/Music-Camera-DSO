@@ -1,0 +1,52 @@
+[package]
+name = "music-camera-dso"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Moves the camera of Drakensang Online to the music"
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts"] }
+miniz_oxide = "0.9"
+raw-window-handle = "0.6"
+regex = "1"
+serde_json = "1.0.157"
+wasapi = "0.28"
+
+[dependencies.windows-sys]
+version = "0.101.0"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[dev-dependencies]
+fastrand = "2.5.0"
+png = "0.18"
+windows-sys = { version = "0.101.0", features = ["Win32_System_Memory"] }
+
+[build-dependencies]
+winresource = "0.1.34"
+
+# For trying things out: a little slower and larger, but much quicker to build.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
